@@ -23,7 +23,7 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{overflow:hidden}
-#shell{height:100%;display:flex;flex-direction:column;position:relative}
+#shell{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
 #scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 .page{position:fixed;inset:0;z-index:9;background:var(--bg);--c:var(--exp)}
 .page>form{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(6px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto}
@@ -81,7 +81,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);f
 button,input,select,textarea{font-family:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .app{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 96px}
-.login{max-width:420px;margin:0 auto;height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:24px 20px 60px}
+.login{position:fixed;top:0;bottom:0;left:0;right:0;max-width:420px;margin:0 auto;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:24px 20px 60px}
 .login .brand{font-size:26px;font-weight:800;text-align:center;margin:0 0 4px}
 .login .tagl{text-align:center;color:var(--mute);font-size:13px;margin:0 0 26px}
 .login h3{font-size:15px;font-weight:800;margin:0 0 10px}
@@ -93,7 +93,7 @@ button,input,select,textarea{font-family:inherit;color:inherit}
 .login input:disabled{opacity:.5}
 .login .btn{width:100%}
 .lerr{color:var(--exp);font-size:13px;font-weight:600;margin:-4px 0 12px;min-height:18px}
-.splash{height:100%;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.splash{position:fixed;top:0;bottom:0;left:0;right:0;display:grid;place-items:center;color:var(--mute);font-size:13px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 4px}
 h1{font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
 .who{min-height:34px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
