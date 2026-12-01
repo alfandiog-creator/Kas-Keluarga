@@ -48,7 +48,7 @@ body{overflow:hidden}
 .fv .sb{color:var(--mute);font-weight:500}
 .rpx{color:var(--mute);font-weight:700}
 .dateinp{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;-webkit-appearance:none;appearance:none}
-.cal{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.calic{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rep{background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;min-width:70px;min-height:54px;padding:0 0 0 6px;cursor:pointer}
 .rep.on{color:var(--acc)}
 .page .info{margin:12px 0 0;color:var(--acc)}
@@ -218,6 +218,47 @@ textarea{width:100%;min-height:140px;background:var(--field);color:var(--ink);bo
 .mlist{display:flex;flex-wrap:wrap;gap:6px}
 @media(max-width:560px){.statgrid{grid-template-columns:1fr}.donut{max-width:190px;margin:0 auto;width:100%}.dh{grid-template-columns:auto 1fr auto}.dh .inc:empty,.dh .exp:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+/* beranda ringkas */
+.app{padding:env(safe-area-inset-top) 0 96px}
+.pad{padding:12px 16px 0}.pad:empty{padding:0}
+.note{margin:4px 16px 8px}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:46px;padding:0 6px;gap:0}
+.top h1{font-size:16px;font-weight:800;margin:0;text-align:center}
+.tb{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer;position:relative;padding:0}
+.tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.tb.off{visibility:hidden}.tb[aria-pressed=true]{color:var(--acc)}
+.fdot{position:absolute;top:9px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.fbar{display:flex;gap:6px;padding:2px 16px 10px;overflow-x:auto}
+.qbar{display:flex;gap:8px;align-items:center;padding:2px 16px 10px}.qbar .search{margin:0;flex:1}
+.month{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin:0;padding:0 6px;min-height:40px;gap:0}
+.month h2{font-size:15px;font-weight:700}
+.nb{width:44px;height:40px;background:none;border:0;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;padding:0}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:2.5px solid transparent;margin-bottom:-1px;color:var(--mute);font-size:14px;font-weight:600;padding:10px 0 8px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;margin:0}
+.sum div{border-left:0;padding:0 4px}
+.sum small{font-size:12px}.sum b{font-size:14px}
+.sum.sumc b{font-size:13px}
+.sum.sumc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px;margin-bottom:12px}
+.sum.sumc div{border-left:1px solid var(--line)}.sum.sumc div:first-child{border-left:0}
+.day{background:none;border:0;border-radius:0;margin:0;overflow:visible}
+.day+.day{border-top:8px solid #08102a}
+.dh{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);background:#0e1840;font-size:13px}
+.dh .dd{font-size:20px;font-weight:800;line-height:1}
+.badge{background:#2b3770;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px}
+.dh small{color:var(--mute);font-size:12px;font-weight:500}
+.dh .a{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row{grid-template-columns:96px minmax(0,1fr) auto;gap:10px;min-height:52px;padding:8px 16px;border-top:0;border-bottom:1px solid var(--line)}
+.dh+.row{border-top:0}
+.rcat{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--mute);font-weight:600;line-height:1.25;overflow:hidden}
+.rcat .dot{width:7px;height:7px;margin-top:4px}
+.rc small{display:flex;align-items:center}
+.rc small .an{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rc small .wal{flex:none}
+.tag{flex:none}
+.empty{padding:32px 16px}
+@media(max-width:560px){.dh{grid-template-columns:auto auto auto minmax(0,1fr) auto auto}.dh .a:empty{display:none}}
 </style></head><body>
 <div class="splash" id="splash">Memuat…</div>
 <div class="login" id="login" hidden>
@@ -229,25 +270,25 @@ textarea{width:100%;min-height:140px;background:var(--field);color:var(--ink);bo
   <button class="btn pri" id="lbtn" type="submit" disabled>Masuk</button></form>
 </div>
 <div id="shell" hidden><div id="scr"><div class="app" id="app">
-  <div class="top"><h1>Kas Keluarga</h1><button class="who" id="who" type="button">Saya</button></div>
+  <div class="top"><button class="tb" id="qBtn" type="button" aria-label="Cari transaksi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><h1 id="ttl">Kas Keluarga</h1><button class="tb" id="fBtn" type="button" aria-label="Saring menurut pencatat"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><i class="fdot" id="fdot" hidden></i></button></div>
   <p class="note" id="note" hidden></p>
+  <div class="fbar" id="fby" role="group" aria-label="Saring menurut pencatat" hidden></div>
+  <div class="qbar" id="qbar" hidden><input class="search" id="q" type="search" placeholder="Cari kategori, sub-kategori, akun, catatan" aria-label="Cari transaksi"><button class="lnk" id="qX" type="button">Batal</button></div>
   <div id="monthbar">
-    <div class="month"><button class="ib" id="prev" type="button" aria-label="Bulan sebelumnya">‹</button><h2 id="mlabel">—</h2><button class="ib" id="next" type="button" aria-label="Bulan berikutnya">›</button></div>
+    <div class="month"><button class="nb" id="prev" type="button" aria-label="Bulan sebelumnya">‹</button><h2 id="mlabel">—</h2><button class="nb" id="next" type="button" aria-label="Bulan berikutnya">›</button></div>
+    <div class="tabs" id="subseg" role="tablist" aria-label="Tampilan"></div>
     <div class="sum"><div><small>Pemasukan</small><b class="inc" id="sInc">Rp 0</b></div><div><small>Pengeluaran</small><b class="exp" id="sExp">Rp 0</b></div><div><small>Selisih</small><b id="sBal">Rp 0</b></div></div>
-    <div class="seg" id="fby" role="group" aria-label="Saring menurut pencatat"></div>
   </div>
 
   <main>
     <section id="v-transaksi">
-      <div id="intro"></div>
-      <div class="seg" id="subseg" role="group" aria-label="Tampilan"></div>
-      <input class="search" id="q" type="search" placeholder="Cari kategori, sub-kategori, akun, catatan, atau nama" aria-label="Cari transaksi">
+      <div id="intro" class="pad"></div>
       <div id="txbody"></div>
     </section>
-    <section id="v-statistik" hidden></section>
-    <section id="v-anggaran" hidden></section>
-    <section id="v-akun" hidden></section>
-    <section id="v-lainnya" hidden>
+    <section id="v-statistik" class="pad" hidden></section>
+    <section id="v-anggaran" class="pad" hidden></section>
+    <section id="v-akun" class="pad" hidden></section>
+    <section id="v-lainnya" class="pad" hidden>
       <div id="more"></div>
       <div class="card"><h3>Ekspor</h3><p>Salin data sebagai CSV, lalu tempel ke Excel atau Google Sheets untuk diolah lebih lanjut.</p>
         <div class="btns"><button class="btn" type="button" id="csvM">Salin CSV bulan ini</button><button class="btn" type="button" id="csvA">Salin CSV semua</button></div>
@@ -274,7 +315,7 @@ textarea{width:100%;min-height:140px;background:var(--field);color:var(--ink);bo
   <div class="ph"><button type="button" class="back" data-close aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Kembali</button><h2 id="txh">Pengeluaran</h2><span></span></div>
   <div class="tt" id="ftype" role="group" aria-label="Jenis"><button type="button" data-t="inc">Pemasukan</button><button type="button" data-t="exp">Pengeluaran</button><button type="button" data-t="trf">Transfer</button></div>
   <div class="fl">
-    <div class="fr rep-row"><span class="fk">Tanggal</span><label class="fv"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="fDateTxt"></span><input type="date" id="fDate" class="dateinp" aria-label="Tanggal"></label><button type="button" class="rep" id="fRepBtn" data-pick="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><small id="fRepTxt">Ulangi</small></button></div>
+    <div class="fr rep-row"><span class="fk">Tanggal</span><label class="fv"><svg class="calic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="fDateTxt"></span><input type="date" id="fDate" class="dateinp" aria-label="Tanggal"></label><button type="button" class="rep" id="fRepBtn" data-pick="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><small id="fRepTxt">Ulangi</small></button></div>
     <div class="fr"><span class="fk" id="fAmtL">Jumlah</span><label class="fv"><span class="rpx">Rp</span><input id="fAmt" data-money inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="0"></label></div>
     <div class="fr" id="fCatR"><span class="fk">Kategori</span><button type="button" class="fv" data-pick="cat" id="fCatV"></button></div>
     <div class="fr" id="fAccR"><span class="fk">Akun</span><button type="button" class="fv" data-pick="acc" id="fAccV"></button></div>
@@ -360,7 +401,7 @@ const COLLS=['tx','accounts','cats','rec'];
 const loaded={};
 let authMsg='',DB=null,ME=null,canWrite=true,localMode=false,fbAuth=null,pick=null,subs0=[];
 const ROLES={bapak:'Bapak',ibu:'Ibu'};
-let view='transaksi',sub='harian',by='all',q='',statT='exp',selDay=null,openCat=null,form=null,G=null,AF=null;
+let qOpen=false,fOpen=false,view='transaksi',sub='harian',by='all',q='',statT='exp',selDay=null,openCat=null,form=null,G=null,AF=null;
 const N0=new Date();let Y=N0.getFullYear(),M=N0.getMonth();
 const VIEWS=['transaksi','statistik','anggaran','akun','lainnya'];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -407,11 +448,15 @@ function render(){
   const s=sums(monthTx());
   $('#sInc').textContent=fmt(s.i);$('#sExp').textContent=fmt(s.e);
   const d=s.i-s.e,b=$('#sBal');b.textContent=fmtS(d);b.className=d<0?'exp':'';
-  $('#who').textContent=ME?nameOf(ME):'—';
-  const ids=[...new Set([...S.members.map(m=>m.id),...S.tx.map(t=>t.by)].filter(Boolean))];
-  const fb=$('#fby');fb.hidden=ids.length<2||!(view==='transaksi'||view==='statistik');
-  fb.innerHTML=fb.hidden?'':`<button class="chip" data-by="all" aria-pressed="${by==='all'}">Semua</button>`+ids.map(id=>`<button class="chip" data-by="${esc(id)}" aria-pressed="${by===id}">${esc(nameOf(id))}</button>`).join('');
+  $('#ttl').textContent={transaksi:'Kas Keluarga',statistik:'Statistik',anggaran:'Anggaran',akun:'Akun',lainnya:'Lainnya'}[view];
+  const canF=view==='transaksi'||view==='statistik';
+  $('#qBtn').classList.toggle('off',view!=='transaksi');$('#qbar').hidden=!(qOpen&&view==='transaksi');
+  $('#fBtn').classList.toggle('off',!canF);$('#fBtn').setAttribute('aria-pressed',fOpen&&canF);$('#fdot').hidden=by==='all'||!canF;
+  const fb=$('#fby');fb.hidden=!(fOpen&&canF);
+  fb.innerHTML=fb.hidden?'':[['all','Semua'],...Object.entries(ROLES)].map(([id,l])=>`<button class="chip" type="button" data-by="${id}" aria-pressed="${by===id}">${l}</button>`).join('');
   $('#monthbar').hidden=view==='akun'||view==='lainnya';
+  const sg=$('#subseg');sg.hidden=view!=='transaksi';
+  sg.innerHTML=[['harian','Harian'],['kalender','Kalender'],['bulanan','Bulanan']].map(([k,l])=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${sub===k}">${l}</button>`).join('');
   const fab=$('#fab');fab.hidden=!canWrite||!(view==='transaksi'||view==='akun');
   fab.setAttribute('aria-label',view==='akun'?'Tambah akun':'Catat transaksi');
   document.querySelectorAll('nav.bot button').forEach(x=>x.setAttribute('aria-current',x.dataset.v===view?'page':'false'));
@@ -421,27 +466,27 @@ function render(){
 }
 
 function rowH(t){
-  const c=catById(t.cat),a=accById(t.acc),to=accById(t.to),sn=subName(t.cat,t.sub),fut=isFut(t);
-  const title=t.type==='trf'?'Transfer':catName(t.cat);
-  const col=t.type==='trf'?'#a6b0dc':safeCol(c&&c.color);
-  const tag=(t.grp?`<span class="tag">${t.rk==='cic'?`Cicilan ${+t.seq||1}/${+t.of||1}`:'Berulang'+(FREQS[t.freq]?' · '+FREQS[t.freq]:'')}</span>`:'')+(fut?'<span class="tag">Terjadwal</span>':'');
-  const meta=t.type==='trf'?[`${a?a.name:'?'} → ${to?to.name:'?'}`,+t.fee>0?'admin '+fmt(t.fee):''].filter(Boolean).join(' · '):(a?a.name:'Tanpa akun');
+  const c=catById(t.cat),a=accById(t.acc),to=accById(t.to),sn=subName(t.cat,t.sub),fut=isFut(t),trf=t.type==='trf';
+  const left=trf?'Transfer':catName(t.cat);
+  const col=trf?'#a6b0dc':safeCol(c&&c.color);
+  const mid=trf?`${a?a.name:'?'} → ${to?to.name:'?'}`:(sn||t.note||catName(t.cat));
+  const sm=trf?(+t.fee>0?'admin '+fmt(t.fee):'Pindah saldo'):(a?a.name:'Tanpa akun');
+  const tag=(t.grp?`<span class="tag">${t.rk==='cic'?`Cicilan ${+t.seq||1}/${+t.of||1}`:(FREQS[t.freq]?FREQS[t.freq][0].toUpperCase()+FREQS[t.freq].slice(1):'Berulang')}</span>`:'')+(fut?'<span class="tag">Terjadwal</span>':'');
   const cls=t.type==='inc'?'inc':t.type==='exp'?'exp':'mute';
-  return `<button class="row${fut?' fut':''}" type="button" data-id="${esc(t.id)}"><span class="dot" style="background:${col}"></span><span class="rc"><b>${esc(title)}${sn?` <span class="sb">· ${esc(sn)}</span>`:''}</b><small>${WAL}${esc(meta)}${tag}</small></span><span class="rt"><span class="amt ${cls}">${fmt(t.amt)}</span><small>${esc(nameOf(t.by))}</small></span></button>`;
+  return `<button class="row${fut?' fut':''}" type="button" data-id="${esc(t.id)}"><span class="rcat"><span class="dot" style="background:${col}"></span><span>${esc(left)}</span></span><span class="rc"><b>${esc(mid)}</b><small>${WAL}<span class="an">${esc(sm)}</span>${tag}</small></span><span class="rt"><span class="amt ${cls}">${fmt(t.amt)}</span><small>${esc(nameOf(t.by))}</small></span></button>`;
 }
 function dayList(L,emptyMsg){
   if(!L.length)return `<p class="empty">${emptyMsg}</p>`;
   const g={};for(const t of L)(g[t.date]??=[]).push(t);
   return Object.keys(g).sort().reverse().map(d=>{
     const R=g[d].slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));const s=sums(R);const dt=new Date(d+'T00:00:00');
-    return `<section class="day"><div class="dh"><span class="dd num">${pad(dt.getDate())}</span><span class="dw">${HR[dt.getDay()]}<br><small>${BS[dt.getMonth()]} ${dt.getFullYear()}</small></span><span class="inc">${s.i?fmt(s.i):''}</span><span class="exp">${s.e?fmt(s.e):''}</span></div>${R.map(rowH).join('')}</section>`}).join('');
+    return `<section class="day"><div class="dh"><span class="dd">${pad(dt.getDate())}</span><span class="badge">${HRS[dt.getDay()]}</span><small>${pad(dt.getMonth()+1)}/${dt.getFullYear()}</small><span></span><span class="a inc">${s.i?fmt(s.i):''}</span><span class="a exp">${s.e?fmt(s.e):''}</span></div>${R.map(rowH).join('')}</section>`}).join('');
 }
 function rTx(){
   let intro='';
   if(loaded.cats&&!S.cats.length&&canWrite)intro+=`<div class="card"><h3>Buku kas masih kosong</h3><p>Siapkan kategori, sub-kategori, dan akun bawaan. Semuanya bisa diubah nanti.</p><button class="btn pri" type="button" id="setup">Siapkan sekarang</button></div>`;
   $('#intro').innerHTML=intro;
-  $('#subseg').innerHTML=[['harian','Harian'],['kalender','Kalender'],['bulanan','Bulanan']].map(([k,l])=>`<button class="chip" type="button" data-sub="${k}" aria-pressed="${sub===k}">${l}</button>`).join('');
-  $('#q').hidden=sub!=='harian';
+
   const L=monthTx();let h='';
   if(sub==='harian'){
     const qq=q.trim().toLowerCase();
@@ -451,15 +496,15 @@ function rTx(){
     const first=new Date(Y,M,1),days=new Date(Y,M+1,0).getDate(),off=(first.getDay()+6)%7,g={};
     for(const t of L){const d=+t.date.slice(8);g[d]??={i:0,e:0};const s=sums([t]);g[d].i+=s.i;g[d].e+=s.e}
     const td=new Date();const isCur=td.getFullYear()===Y&&td.getMonth()===M;
-    h='<div class="cal">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<div class="cw">${x}</div>`).join('')+'<div></div>'.repeat(off);
+    h='<div class="pad"><div class="cal">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<div class="cw">${x}</div>`).join('')+'<div></div>'.repeat(off);
     for(let d=1;d<=days;d++){const x=g[d];h+=`<button type="button" class="cd${isCur&&td.getDate()===d?' td':''}" data-day="${d}" aria-pressed="${selDay===d}"><span>${d}</span>${x&&x.i?`<small class="inc">${short(x.i)}</small>`:''}${x&&x.e?`<small class="exp">${short(x.e)}</small>`:''}</button>`}
-    h+='</div>';
+    h+='</div></div>';
     h+=selDay?dayList(L.filter(t=>+t.date.slice(8)===selDay),`Tidak ada transaksi pada ${selDay} ${BLN[M]}.`):'<p class="empty">Ketuk tanggal untuk melihat transaksinya.</p>';
   }else{
     let ti=0,te=0;
     const rows=BLN.map((nm,m)=>{const s=sums(S.tx.filter(t=>inYM(t,ymKey(Y,m))&&byF(t)));ti+=s.i;te+=s.e;const d=s.i-s.e;
       return `<tr data-m="${m}" class="${m===M?'cur':''}"><td>${nm}</td><td class="inc">${s.i?fmt(s.i):'–'}</td><td class="exp">${s.e?fmt(s.e):'–'}</td><td class="${d<0?'exp':''}">${s.i||s.e?fmtS(d):'–'}</td></tr>`}).join('');
-    h=`<div class="card" style="padding:8px 10px"><div style="overflow-x:auto"><table><thead><tr><th>${Y}</th><th>Masuk</th><th>Keluar</th><th>Selisih</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td><b>Total</b></td><td class="inc"><b>${fmt(ti)}</b></td><td class="exp"><b>${fmt(te)}</b></td><td class="${ti-te<0?'exp':''}"><b>${fmtS(ti-te)}</b></td></tr></tfoot></table></div></div><p class="meta" style="text-align:center">Ketuk bulan untuk membuka transaksinya.</p>`;
+    h=`<div class="pad"><div class="card" style="padding:8px 10px"><div style="overflow-x:auto"><table><thead><tr><th>${Y}</th><th>Masuk</th><th>Keluar</th><th>Selisih</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td><b>Total</b></td><td class="inc"><b>${fmt(ti)}</b></td><td class="exp"><b>${fmt(te)}</b></td><td class="${ti-te<0?'exp':''}"><b>${fmtS(ti-te)}</b></td></tr></tfoot></table></div></div><p class="meta" style="text-align:center">Ketuk bulan untuk membuka transaksinya.</p></div>`;
   }
   $('#txbody').innerHTML=h;
 }
@@ -510,7 +555,7 @@ function rAcc(){
   const b=balances(),A=S.accounts.slice().sort(ord);let as=0,li=0;
   for(const a of A){if(LIAB(a.group))li+=b[a.id];else as+=b[a.id]}
   const sched=S.tx.filter(isFut).length;
-  let h=`<div class="sum" style="margin-top:6px"><div><small>Aset</small><b class="inc">${fmtS(as)}</b></div><div><small>Kewajiban</small><b class="exp">${fmt(li)}</b></div><div><small>Kekayaan bersih</small><b class="${as+li<0?'exp':''}">${fmtS(as+li)}</b></div></div>`;
+  let h=`<div class="sum sumc"><div><small>Aset</small><b class="inc">${fmtS(as)}</b></div><div><small>Kewajiban</small><b class="exp">${fmt(li)}</b></div><div><small>Kekayaan bersih</small><b class="${as+li<0?'exp':''}">${fmtS(as+li)}</b></div></div>`;
   const gs=[...GROUPS,...new Set(A.map(a=>a.group).filter(g=>!GROUPS.includes(g)))];
   for(const g of gs){const L=A.filter(a=>(a.group||'Lainnya')===g);if(!L.length)continue;const st=L.reduce((s,a)=>s+b[a.id],0);
     h+=`<div class="card" style="padding:8px 16px"><div class="grp"><span>${esc(g)}</span><span>${fmtS(st)}</span></div>`+L.map(a=>`<button type="button" class="brow" data-acc="${esc(a.id)}"><span class="an"><b>${esc(a.name)}</b>${a.prov&&a.prov!==a.name?`<small>${esc(a.prov)}</small>`:''}</span><span class="amt ${b[a.id]<0?'exp':''}">${fmtS(b[a.id])}</span></button>`).join('')+`</div>`}
@@ -820,7 +865,9 @@ document.addEventListener('click',e=>{
   if(d.addcat){editCat(null,d.addcat);return}
   if(el.id==='setup'){setupDefaults();return}
   if(d.rec){const r=S.rec.find(x=>x.id===d.rec);if(r&&canWrite)stopRec(r);return}
-  if(el.id==='who'){location.hash='lainnya';return}
+  if(el.id==='qBtn'){qOpen=!qOpen;if(qOpen){sub='harian';render();$('#q').focus()}else{q='';$('#q').value='';render()}return}
+  if(el.id==='qX'){qOpen=false;q='';$('#q').value='';render();return}
+  if(el.id==='fBtn'){fOpen=!fOpen;render();return}
   if(el.id==='logout'){FB.signOut(fbAuth).catch(()=>location.reload());return}
   if(d.role){pick=d.role;paintLogin();setTimeout(()=>$('#lpass').focus(),30);return}
 });
